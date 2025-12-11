@@ -1,27 +1,39 @@
 const express = require("express");
 const dotenv = require("dotenv");
-dotenv.config();
+const cors = require("cors");
+const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
-const cors = require('cors')
+
+dotenv.config();
+
 const productRoutes = require("./routes/productRoute");
+const userRoutes = require("./routes/userRoute");
 
 const app = express();
 
+// Connect DB
 connectDB();
 
+// Middlewares
 app.use(express.json());
-app.use(cors());
+app.use(cookieParser());
 
-// Home route
+// ⭐ FIXED CORS — required for cookies
+app.use(cors({
+  origin: "http://localhost:5173", // frontend URL
+  credentials: true, // allow cookies
+}));
+
+// Test route
 app.get("/", (req, res) => {
-  res.send("Home Api running...");
+  res.send("Home API running...");
 });
 
 // Routes
 app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
 
 const PORT = process.env.PORT || 5000;
-
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
