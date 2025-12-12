@@ -1,8 +1,5 @@
 const Product = require("../models/ProductModel");
 
-// @desc    Create a new product
-// @route   POST /api/products
-// @access  Public/Admin
 const createProduct = async (req, res) => {
   try {
     const product = await Product.create(req.body);
@@ -20,7 +17,9 @@ const getAllProducts = async (req, res) => {
     const products = await Product.find();
     res.json(products);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({
+      success: false,
+      message: error.message });
   }
 };
 

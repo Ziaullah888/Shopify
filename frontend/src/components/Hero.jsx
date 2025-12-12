@@ -8,7 +8,7 @@ const Hero = () => {
       className="relative w-full h-[90vh] bg-cover bg-center bg-no-repeat flex items-center"
       style={{
         backgroundImage:
-          "url('https://images.unsplash.com/photo-1618221703859-61e7827e8f9a?auto=format&fit=crop&q=80&w=1920')",
+          "url('https://plus.unsplash.com/premium_photo-1706140675031-1e0548986ad1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fGludGVyaW9yfGVufDB8fDB8fHww')",
       }}
     >
       {/* Overlay */}
@@ -25,9 +25,10 @@ const Hero = () => {
         </p>
 
         <div className="flex gap-6 mt-10">
-          <button 
-          onClick={() => navigate('/products')}
-          className="px-7 py-3 bg-white text-black rounded-full font-medium shadow-lg hover:bg-gray-200 transition cursor-pointer">
+          <button
+            onClick={() => navigate("/products")}
+            className="px-7 py-3 bg-white text-black rounded-full font-medium shadow-lg hover:bg-gray-200 transition cursor-pointer"
+          >
             Shop Now
           </button>
 

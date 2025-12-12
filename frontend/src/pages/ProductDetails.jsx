@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { IoArrowBack } from "react-icons/io5";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -21,7 +22,8 @@ const ProductDetail = () => {
   }, [id]);
 
   if (loading) return <div className="text-center mt-20">Loading...</div>;
-  if (!product) return <div className="text-center mt-20">Product not found</div>;
+  if (!product)
+    return <div className="text-center mt-20">Product not found</div>;
 
   return (
     <div className="max-w-[1200px] mx-auto px-6 py-12 flex flex-col md:flex-row gap-12">
@@ -69,9 +71,7 @@ const ProductDetail = () => {
               product.stock > 0 ? "text-green-600" : "text-red-600"
             }`}
           >
-            {product.stock > 0
-              ? `In Stock (${product.stock})`
-              : "Out of Stock"}
+            {product.stock > 0 ? `In Stock (${product.stock})` : "Out of Stock"}
           </span>
         </div>
 
@@ -122,9 +122,15 @@ const ProductDetail = () => {
         <button
           className="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition transform hover:scale-105"
           disabled={product.stock === 0}
-          onClick={() => navigate('/cart')}
+          onClick={() => navigate("/cart")}
         >
           Add to Cart
+        </button>
+        <button
+          className="mt-4 cursor-pointer w-fit hover:text-indigo-600"
+          onClick={() => navigate("/products")}
+        >
+          <IoArrowBack size={20}/> 
         </button>
       </div>
     </div>

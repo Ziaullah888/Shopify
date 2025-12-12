@@ -5,8 +5,6 @@ const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
- 
-
   // Fetch products from backend
   useEffect(() => {
     fetch("http://localhost:3000/api/products")
@@ -28,7 +26,7 @@ const Products = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {products.map((product) => (
-          <Link to={`/products/${product._id}`}>
+          <Link to={`/products/${product._id}`} key={product._id}>
             <div
               key={product._id}
               className="bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group"
@@ -57,8 +55,7 @@ const Products = () => {
                   <span className="text-indigo-600 font-bold text-lg">
                     ${product.price}
                   </span>
-                  <button className="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm hover:bg-indigo-700 transition"
-                  >
+                  <button className="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm hover:bg-indigo-700 transition">
                     Details
                   </button>
                 </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FiUser, FiShoppingCart, FiSearch, FiMenu, FiX } from "react-icons/fi";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -54,19 +54,35 @@ const Navbar = () => {
             />
           </div>
 
-          <FiUser className="text-xl cursor-pointer" />
-          <FiShoppingCart className="text-xl cursor-pointer" />
+          <div>
+            <Link to={"/login"}>
+              <FiUser className="text-xl cursor-pointer" />
+            </Link>
+          </div>
+          <div>
+            <Link to={"/cart"}>
+              <FiShoppingCart className="text-xl cursor-pointer" />
+            </Link>
+          </div>
         </div>
 
         {/* Mobile Icons */}
         <div className="flex md:hidden items-center gap-3 mr-3">
-          <FiUser className="text-xl cursor-pointer" />
-          <FiShoppingCart className="text-xl cursor-pointer" />
+          <div>
+            <Link to={"/login"}>
+              <FiUser className="text-xl cursor-pointer" />
+            </Link>
+          </div>
+          <div>
+            <Link to={"/cart"}>
+              <FiShoppingCart className="text-xl cursor-pointer" />
+            </Link>
+          </div>
         </div>
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden text-2xl"
+          className="md:hidden text-2xl cursor-pointer"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <FiX /> : <FiMenu />}
